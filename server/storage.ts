@@ -31,7 +31,7 @@ export class MemStorage implements IStorage {
   }
 
   private initializeDeities() {
-    const seedDeities: InsertDeity[] = [
+    const seedDeities = [
       {
         name: "Inanna",
         culture: "Sumerian",
@@ -52,6 +52,7 @@ export class MemStorage implements IStorage {
         symbols: ["Solar disk", "Falcon", "Scarab"],
         epithets: ["Ra-Horakhty"],
         offerings: ["Sunrise prayers", "Light a candle", "Chant"],
+        cautions: [],
         stories: ["Nightly journey through Duat and rebirth at dawn"],
         whyMatters: "Embodiment of daily renewal; the will to rise again and again despite darkness.",
       },
@@ -75,6 +76,7 @@ export class MemStorage implements IStorage {
         symbols: ["Mirror", "Rays of light"],
         epithets: ["Great Heaven-Illuminating Deity"],
         offerings: ["Polish a mirror", "Clean a sacred space", "Offer light"],
+        cautions: [],
         stories: ["Exile in the cave; return of the sun"],
         whyMatters: "Teaches the social power of clarity, truth, and the return of light after withdrawal.",
       },
@@ -84,7 +86,9 @@ export class MemStorage implements IStorage {
         domains: ["Wind", "Knowledge", "Dawn"],
         elements: ["Air", "Aether"],
         symbols: ["Feathered serpent", "Venus (morning star)"],
+        epithets: [],
         offerings: ["Copal", "Breath rituals", "Create art"],
+        cautions: [],
         stories: ["Teacher of agriculture, calendars, sacred arts"],
         whyMatters: "Returns wisdom to its rightful place as a sacred inheritance, not a commodity.",
       },
@@ -94,7 +98,9 @@ export class MemStorage implements IStorage {
         domains: ["Healing", "Poetry", "Smithcraft", "Sacred Fire"],
         elements: ["Fire", "Water"],
         symbols: ["Eternal flame", "Wells", "Cauldron"],
+        epithets: [],
         offerings: ["Tend a flame", "Bless water", "Compose a poem"],
+        cautions: [],
         stories: ["Bridges Pagan and Christian lineages (Saint Brigid)"],
         whyMatters: "Healer-poet-smith: makes the inner fire practical and protective for the community.",
       },
@@ -104,7 +110,9 @@ export class MemStorage implements IStorage {
         domains: ["Wisdom", "Magic", "War", "Poetry"],
         elements: ["Air", "Aether"],
         symbols: ["Ravens", "Spear (Gungnir)", "Yggdrasil"],
+        epithets: [],
         offerings: ["Study", "Rune work", "Sacrifice comfort for truth"],
+        cautions: [],
         stories: ["Hanged upon Yggdrasil for nine nights to win the runes"],
         whyMatters: "Relentless seeker archetype—pays the price for knowledge others fear to earn.",
       },
@@ -114,7 +122,9 @@ export class MemStorage implements IStorage {
         domains: ["Wisdom", "Strategy", "Protection", "Crafts"],
         elements: ["Air", "Aether"],
         symbols: ["Owl", "Olive", "Aegis"],
+        epithets: [],
         offerings: ["Study", "Justice work", "Make something with your hands"],
+        cautions: [],
         stories: ["Patron of Athens; mediator of war and law"],
         whyMatters: "Elevates intellect + craft as sacred; encourages strategic courage over brute force.",
       },
@@ -124,7 +134,9 @@ export class MemStorage implements IStorage {
         domains: ["Underworld", "Wealth", "Death"],
         elements: ["Earth", "Aether"],
         symbols: ["Keys", "Cerberus", "Cornucopia"],
+        epithets: [],
         offerings: ["Ancestor rites", "Shadow journaling", "Offer coins/seed"],
+        cautions: [],
         stories: ["Keeper of the dead; necessary sovereign of below"],
         whyMatters: "Reclaims death from fear; wealth arises from depth, not denial.",
       },
@@ -134,7 +146,9 @@ export class MemStorage implements IStorage {
         domains: ["Writing", "Magic", "Moon", "Wisdom"],
         elements: ["Air", "Aether"],
         symbols: ["Ibis", "Scroll", "Lunar disc"],
+        epithets: [],
         offerings: ["Write daily", "Study occult arts", "Moonlit devotion"],
+        cautions: [],
         stories: ["Scribe of the gods; patron of hermetic arts"],
         whyMatters: "Honors literacy and magic as twin wings of the same bird—knowledge that liberates.",
       }
@@ -142,7 +156,21 @@ export class MemStorage implements IStorage {
 
     seedDeities.forEach(deity => {
       const id = randomUUID();
-      this.deities.set(id, { ...deity, id });
+      const deityWithId: Deity = {
+        id,
+        name: deity.name,
+        culture: deity.culture,
+        domains: deity.domains,
+        elements: deity.elements,
+        symbols: deity.symbols,
+        epithets: deity.epithets,
+        offerings: deity.offerings,
+        cautions: deity.cautions,
+        stories: deity.stories,
+        whyMatters: deity.whyMatters,
+        image: null
+      };
+      this.deities.set(id, deityWithId);
     });
   }
 
@@ -173,7 +201,20 @@ export class MemStorage implements IStorage {
 
   async createDeity(deity: InsertDeity): Promise<Deity> {
     const id = randomUUID();
-    const newDeity: Deity = { ...deity, id };
+    const newDeity: Deity = { 
+      id,
+      name: deity.name,
+      culture: deity.culture,
+      domains: deity.domains || [],
+      elements: deity.elements || [],
+      symbols: deity.symbols || [],
+      epithets: deity.epithets || [],
+      offerings: deity.offerings || [],
+      cautions: deity.cautions || [],
+      stories: deity.stories || [],
+      whyMatters: deity.whyMatters || null,
+      image: deity.image || null
+    };
     this.deities.set(id, newDeity);
     return newDeity;
   }
@@ -182,7 +223,20 @@ export class MemStorage implements IStorage {
     const existing = this.deities.get(id);
     if (!existing) return undefined;
     
-    const updated = { ...existing, ...deity };
+    const updated: Deity = { 
+      ...existing,
+      name: deity.name ?? existing.name,
+      culture: deity.culture ?? existing.culture,
+      domains: deity.domains ?? existing.domains,
+      elements: deity.elements ?? existing.elements,
+      symbols: deity.symbols ?? existing.symbols,
+      epithets: deity.epithets ?? existing.epithets,
+      offerings: deity.offerings ?? existing.offerings,
+      cautions: deity.cautions ?? existing.cautions,
+      stories: deity.stories ?? existing.stories,
+      whyMatters: deity.whyMatters ?? existing.whyMatters,
+      image: deity.image ?? existing.image
+    };
     this.deities.set(id, updated);
     return updated;
   }
