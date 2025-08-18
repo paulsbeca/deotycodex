@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Deity } from "@shared/schema";
 import DeityCard from "@/components/deity-card";
 import DeityModal from "@/components/deity-modal";
@@ -37,6 +38,7 @@ function useLocalStorage<T>(key: string, initialValue: T) {
 }
 
 export default function Home() {
+  const [, setLocation] = useLocation();
   const [query, setQuery] = useState("");
   const [culture, setCulture] = useState("All");
   const [domain, setDomain] = useState("All");
@@ -222,6 +224,15 @@ export default function Home() {
             
             {/* Quick Actions */}
             <div className="flex justify-center mt-6 space-x-4">
+              <Button
+                variant="ghost"
+                className="filter-pill px-4 py-2 hover:bg-white/20 text-sm font-medium"
+                onClick={() => setLocation("/deck")}
+                data-testid="button-study-deck"
+              >
+                <Shuffle className="mr-2 w-4 h-4" />
+                Study Deck
+              </Button>
               <Button
                 variant="ghost"
                 className="filter-pill px-4 py-2 hover:bg-white/20 text-sm font-medium"
