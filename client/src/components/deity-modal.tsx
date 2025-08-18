@@ -43,18 +43,13 @@ export default function DeityModal({ deity, open, onClose, isFavorite, onToggleF
       <DialogContent className="cosmic-modal max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-mystical-500 to-ethereal-500 flex items-center justify-center text-xl">
-                🜍
-              </div>
-              <div>
-                <DialogTitle className="text-2xl font-bold text-white" data-testid="text-modal-deity-name">
-                  {deity.name}
-                </DialogTitle>
-                <p className="text-mystical-300" data-testid="text-modal-culture">
-                  {deity.culture}
-                </p>
-              </div>
+            <div>
+              <DialogTitle className="text-2xl font-bold text-white" data-testid="text-modal-deity-name">
+                {deity.name}
+              </DialogTitle>
+              <p className="text-mystical-300" data-testid="text-modal-culture">
+                {deity.culture}
+              </p>
             </div>
           </div>
         </DialogHeader>

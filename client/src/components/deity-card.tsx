@@ -42,11 +42,6 @@ export default function DeityCard({ deity, isFavorite, onToggleFavorite, onSelec
         </Button>
       </div>
       
-      {/* Deity Image Placeholder */}
-      <div className="w-full h-40 rounded-xl mb-4 overflow-hidden bg-gradient-to-br from-mystical-600/20 to-ethereal-600/20 flex items-center justify-center">
-        <span className="text-6xl opacity-60">🜍</span>
-      </div>
-      
       <div className="space-y-3">
         <div className="flex flex-wrap gap-2">
           {deity.domains.slice(0, 3).map((domain) => (

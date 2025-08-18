@@ -152,12 +152,15 @@ export default function Home() {
           {/* Navigation */}
           <nav className="flex items-center justify-between mb-12">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-mystical-500 to-ethereal-500 flex items-center justify-center animate-pulse-slow">
-                <span className="text-xl">🜍</span>
-              </div>
+              <img 
+                src="@assets/file_00000000c960622fb04259ea2b76c07a_1755552383448.webp" 
+                alt="Jakintza Ruha Logo" 
+                className="w-12 h-12 object-contain"
+                data-testid="logo-jakintza-ruha"
+              />
               <div>
                 <h1 className="text-xl font-bold tracking-wide">Jakintza Ruha</h1>
-                <p className="text-sm text-white/60">Spiritual Movement</p>
+                <p className="text-sm text-white/60">Where Wisdom Becomes Magic</p>
               </div>
             </div>
             
